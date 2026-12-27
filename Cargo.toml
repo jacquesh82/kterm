@@ -4,6 +4,7 @@
 [workspace]
 resolver = "3"
 members = [
+    "crates/hyprdesk-compositeur",
     "crates/hyprdesk-term",
     "crates/hyprterm-vt",
     "crates/hyprterm-pty",
