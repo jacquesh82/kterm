@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-line install of hyprterm (public mirror of hyprdesk):
 #
-#   curl -fsSL https://raw.githubusercontent.com/jacquesh82/hyprterm/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/jacquesh82/kinesis-term/main/install.sh | bash
 #
 # Installs the latest release (archive checked against its sha256 sum) under
 # ~/.local; without a release for this machine, or with --from-source, builds
@@ -18,8 +18,9 @@
 set -euo pipefail
 
 name=hyprterm
-repo=jacquesh82/hyprterm
+repo=jacquesh82/kinesis-term
 package=hyprdesk-term
+binary=kinesis-term
 link=hyprterm
 app_id=io.github.jacquesh82.HyprTerm
 role=terminal
@@ -49,7 +50,7 @@ if ((uninstall)); then
     [[ -f "$manifest" ]] || die "nothing to remove ($manifest missing)"
     if [[ "$role" == files ]]; then
         # Gives "Show in folder" of other apps back to the other file managers.
-        scout="$(grep -m1 '/bin/hyprdesk-scout$' "$manifest" || true)"
+        scout="$(grep -m1 -E '/bin/(kinesis|hyprdesk)-scout$' "$manifest" || true)"
         if [[ -x "$scout" ]]; then "$scout" --show-in-folder off || true; fi
     fi
     while IFS= read -r f; do
@@ -89,7 +90,7 @@ from_source() {
     git clone -q --depth 1 "https://github.com/$repo.git" "$tmp/src"
     (cd "$tmp/src" && cargo build --release --locked -p "$package")
     bash "$tmp/src/packaging/$name/install.sh" --prefix "$tmp/stage-usr" \
-        --binary "$tmp/src/target/release/$package"
+        --binary "$tmp/src/target/release/$binary"
 }
 
 if ((from_source)) || ! from_release; then
@@ -128,7 +129,7 @@ if ((make_default)); then
             need xdg-mime
             xdg-mime default "$app_id.desktop" inode/directory
             # "Show in folder" of other apps goes through the session bus.
-            "$prefix/bin/hyprdesk-scout" --show-in-folder on || true
+            "$prefix/bin/kinesis-scout" --show-in-folder on || true
             say "now opens folders (inode/directory)"
             ;;
     esac
