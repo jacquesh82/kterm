@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-line install of hyprterm (public mirror of hyprdesk):
 #
-#   curl -fsSL https://raw.githubusercontent.com/jacquesh82/kinesis-term/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/jacquesh82/kterm/main/install.sh | bash
 #
 # Installs the latest release (archive checked against its sha256 sum) under
 # ~/.local; without a release for this machine, or with --from-source, builds
@@ -18,7 +18,7 @@
 set -euo pipefail
 
 name=hyprterm
-repo=jacquesh82/kinesis-term
+repo=jacquesh82/kterm
 package=hyprdesk-term
 binary=kinesis-term
 link=hyprterm
