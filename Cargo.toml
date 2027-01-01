@@ -5,7 +5,7 @@
 resolver = "3"
 members = [
     "crates/hyprdesk-compositeur",
-    "crates/hyprdesk-term",
+    "kapps/kterm",
     "crates/hyprterm-vt",
     "crates/hyprterm-pty",
     "crates/hyprterm-view",
@@ -16,7 +16,7 @@ members = [
     "crates/hyprdesk-dnd",
     "crates/hyprdesk-files",
 ]
-default-members = ["crates/hyprdesk-term"]
+default-members = ["kapps/kterm"]
 
 # Correctifs d'iced repris de hyprdesk (vendor/*/HYPRDESK.md).
 [patch.crates-io]

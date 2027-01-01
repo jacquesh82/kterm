@@ -14,21 +14,21 @@ path = "src/main.rs"
 
 [dependencies]
 # Hyprland ou Kinesis : la session, son hyprctl, le bureau qui tourne.
-hyprdesk-compositeur = { path = "../hyprdesk-compositeur" }
+hyprdesk-compositeur = { path = "../../crates/hyprdesk-compositeur" }
 base64 = "0.22"
 # Journal des gels et des arrêts brutaux (journal.rs).
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 log = "0.4"
-kthemes = { path = "../kthemes" }
+kthemes = { path = "../../crates/kthemes" }
 # Mots de passe rangés au trousseau, jamais dans les réglages.
-hyprdesk-keyring = { path = "../hyprdesk-keyring" }
-hyprterm-plugin = { path = "../hyprterm-plugin" }
-hyprterm-pty = { path = "../hyprterm-pty" }
-hyprterm-view = { path = "../hyprterm-view" }
-hyprterm-vt = { path = "../hyprterm-vt" }
-hyprdesk-i18n = { path = "../hyprdesk-i18n" }
+hyprdesk-keyring = { path = "../../crates/hyprdesk-keyring" }
+hyprterm-plugin = { path = "../../crates/hyprterm-plugin" }
+hyprterm-pty = { path = "../../crates/hyprterm-pty" }
+hyprterm-view = { path = "../../crates/hyprterm-view" }
+hyprterm-vt = { path = "../../crates/hyprterm-vt" }
+hyprdesk-i18n = { path = "../../crates/hyprdesk-i18n" }
 # Fichiers lâchés sur les fenêtres (MLG-562).
-hyprdesk-dnd = { path = "../hyprdesk-dnd" }
+hyprdesk-dnd = { path = "../../crates/hyprdesk-dnd" }
 iced = { version = "0.14", features = ["advanced", "tokio"] }
 regex = "1"
 serde = { version = "1", features = ["derive"] }
