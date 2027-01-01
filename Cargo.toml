@@ -10,7 +10,7 @@ members = [
     "crates/hyprterm-pty",
     "crates/hyprterm-view",
     "crates/hyprterm-plugin",
-    "crates/hyprdesk-theme-client",
+    "crates/kthemes",
     "crates/hyprdesk-i18n",
     "crates/hyprdesk-keyring",
     "crates/hyprdesk-dnd",
